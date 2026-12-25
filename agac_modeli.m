@@ -36,3 +36,23 @@ tBaz = ort.mean_Weekly_Sales(sira);
 RMSE_baz = sqrt(mean((y - tBaz).^2))
 MAE_baz  = mean(abs(y - tBaz))
 R2_baz   = 1 - sum((y - tBaz).^2) / sum((y - mean(y)).^2)
+
+%% Hata analizi
+test.Tahmin    = tahmin;
+test.YuzdeHata = 100 * abs(y - tahmin) ./ y;
+
+ayHata    = groupsummary(test, 'Ay', 'mean', 'YuzdeHata')
+tatilHata = groupsummary(test, 'Holiday_Flag', 'mean', 'YuzdeHata')
+
+magaza = groupsummary(test, 'Store', 'mean', 'YuzdeHata');
+enKotu = head(sortrows(magaza, 'mean_YuzdeHata', 'descend'), 5)
+
+haftalik = groupsummary(test, 'Date', 'sum', {'Weekly_Sales','Tahmin'});
+figure;
+plot(haftalik.Date, haftalik.sum_Weekly_Sales, ...
+    haftalik.Date, haftalik.sum_Tahmin);
+legend('Gerçek', 'Tahmin');
+ylabel('Toplam haftalık satış');
+title('Karar ağacı: gerçek ve tahmin');
+if ~isfolder('grafikler'), mkdir('grafikler'); end
+exportgraphics(gcf, 'grafikler/5_agac_gercek_tahmin.png', 'Resolution', 200);
