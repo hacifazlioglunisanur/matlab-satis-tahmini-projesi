@@ -55,4 +55,10 @@ legend('Gerçek', 'Tahmin');
 ylabel('Toplam haftalık satış');
 title('Karar ağacı: gerçek ve tahmin');
 if ~isfolder('grafikler'), mkdir('grafikler'); end
+ax = gca;
+set(findall(gcf,'Type','line'),'LineWidth',1.5)
+yt = yticks; ax.YAxis.Exponent = 0;
+yticklabels(string(yt/1e6))
+ylabel('Toplam haftalık satış (milyon $)')
+xtickformat('MM.yyyy')
 exportgraphics(gcf, 'grafikler/5_agac_gercek_tahmin.png', 'Resolution', 200);
