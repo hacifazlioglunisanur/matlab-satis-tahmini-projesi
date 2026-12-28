@@ -33,6 +33,9 @@ tabulate(month(T.Date(aykiri)))   % hangi aylarda toplanıyor?
 figure;
 boxchart(T.Weekly_Sales);
 ylabel('Haftalık satış');
+title('Haftalık satışlarda aykırı değerler');
+if ~isfolder('grafikler'), mkdir('grafikler'); end
+exportgraphics(gcf, 'grafikler/9_aykiri_deger_kutu.png', 'Resolution', 200);
 
 %% Yeni sütunlar
 T.Yil     = year(T.Date);
